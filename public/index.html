@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace Task Manager | REST API Client</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">✓</div>
+        <h1>TaskWorkspace</h1>
+      </div>
+      <div class="status-indicator">
+        <span class="status-dot online"></span>
+        <span class="status-text">Connected to API</span>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid">
+      <!-- Left Column: Add Task Form & Statistics -->
+      <aside class="sidebar">
+        <!-- Statistics Card -->
+        <section class="card stats-card">
+          <h2>Task Summary</h2>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value" id="stat-total">0</span>
+              <span class="stat-label">Total Tasks</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value text-success" id="stat-completed">0</span>
+              <span class="stat-label">Completed</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value text-warning" id="stat-pending">0</span>
+              <span class="stat-label">Pending</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Create Task Form Card -->
+        <section class="card form-card">
+          <h2>Create New Task</h2>
+          <form id="task-form">
+            <div class="form-group">
+              <label for="task-title">Task Title <span class="required">*</span></label>
+              <input type="text" id="task-title" placeholder="e.g. Write integration tests" required autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="task-desc">Description</label>
+              <textarea id="task-desc" placeholder="Provide a brief summary of the work..." rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="btn-submit">Add Task</button>
+          </form>
+        </section>
+
+        <!-- System Logs Feed (Simulating Logger Output in UI) -->
+        <section class="card system-feed">
+          <h2>Client Request Log</h2>
+          <div id="client-logs" class="log-console">
+            <span class="log-line text-muted">[System] Ready to send requests.</span>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Column: Task List -->
+      <section class="task-section">
+        <div class="section-header">
+          <h2>Active Workspace</h2>
+          <div class="filters">
+            <button class="btn btn-tab active" data-filter="all">All Tasks</button>
+            <button class="btn btn-tab" data-filter="pending">Pending</button>
+            <button class="btn btn-tab" data-filter="completed">Completed</button>
+          </div>
+        </div>
+
+        <!-- Notification Panel for Errors/Success -->
+        <div id="notification-banner" class="notification banner-hidden"></div>
+
+        <!-- Task List Container -->
+        <div id="tasks-container" class="tasks-list">
+          <!-- Dynamically filled with JS -->
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Syncing workspace tasks...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Error/Debug trigger panel -->
+    <footer class="app-footer">
+      <p>Practical 4 Backend Project • Running on Node.js & Express</p>
+      <div class="footer-actions">
+        <button class="btn btn-outline-danger btn-sm" id="btn-trigger-404">Test 404 Route</button>
+        <button class="btn btn-outline-danger btn-sm" id="btn-trigger-500">Test Global Error</button>
+        <button class="btn btn-outline-danger btn-sm" id="btn-trigger-unsupported">Test Header Reject</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Task Edit Modal -->
+  <div id="edit-modal" class="modal">
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h2>Edit Task</h2>
+        <button class="btn-close" id="btn-close-modal">&times;</button>
+      </div>
+      <form id="edit-task-form">
+        <input type="hidden" id="edit-task-id">
+        <div class="form-group">
+          <label for="edit-task-title">Title <span class="required">*</span></label>
+          <input type="text" id="edit-task-title" required autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="edit-task-desc">Description</label>
+          <textarea id="edit-task-desc" rows="3"></textarea>
+        </div>
+        <div class="form-group flex-row">
+          <input type="checkbox" id="edit-task-completed">
+          <label for="edit-task-completed">Mark as Completed</label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-edit">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
